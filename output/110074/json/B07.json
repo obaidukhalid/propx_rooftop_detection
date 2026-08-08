@@ -1,0 +1,219 @@
+{
+  "building_id": "B07",
+  "source_used": {
+    "outline_area_type_slope_orientation": "CityGML LOD2 (110074.gml, ~2015)",
+    "geometry_check_and_structures": "nDSM = 46_3_dom.tif - 46_3_dgm.tif (~2015)",
+    "material_and_solar_panels": "46_3_op_2025.jpg orthophoto (2025, 0.15 m)"
+  },
+  "crs": "EPSG:31256",
+  "roof": {
+    "polygon_epsg31256": [
+      [
+        [
+          5375.084,
+          337243.301
+        ],
+        [
+          5374.981,
+          337243.227
+        ],
+        [
+          5371.67,
+          337240.87
+        ],
+        [
+          5371.709,
+          337240.809
+        ],
+        [
+          5366.182,
+          337236.908
+        ],
+        [
+          5366.13,
+          337236.99
+        ],
+        [
+          5362.782,
+          337234.628
+        ],
+        [
+          5362.675,
+          337234.552
+        ],
+        [
+          5359.957,
+          337238.343
+        ],
+        [
+          5355.089,
+          337245.131
+        ],
+        [
+          5337.366,
+          337269.845
+        ],
+        [
+          5333.435,
+          337275.329
+        ],
+        [
+          5327.41,
+          337283.73
+        ],
+        [
+          5327.533,
+          337283.817
+        ],
+        [
+          5340.06,
+          337292.63
+        ],
+        [
+          5340.294,
+          337292.3
+        ],
+        [
+          5374.806,
+          337243.693
+        ],
+        [
+          5375.084,
+          337243.301
+        ]
+      ]
+    ],
+    "polygon_wgs84_lonlat": [
+      [
+        [
+          16.404407,
+          48.1735973
+        ],
+        [
+          16.4044056,
+          48.1735966
+        ],
+        [
+          16.4043611,
+          48.1735754
+        ],
+        [
+          16.4043616,
+          48.1735749
+        ],
+        [
+          16.4042872,
+          48.1735398
+        ],
+        [
+          16.4042865,
+          48.1735406
+        ],
+        [
+          16.4042415,
+          48.1735194
+        ],
+        [
+          16.40424,
+          48.1735187
+        ],
+        [
+          16.4042035,
+          48.1735528
+        ],
+        [
+          16.4041382,
+          48.1736139
+        ],
+        [
+          16.4039002,
+          48.1738363
+        ],
+        [
+          16.4038474,
+          48.1738856
+        ],
+        [
+          16.4037665,
+          48.1739612
+        ],
+        [
+          16.4037681,
+          48.173962
+        ],
+        [
+          16.4039367,
+          48.1740412
+        ],
+        [
+          16.4039398,
+          48.1740382
+        ],
+        [
+          16.4044033,
+          48.1736008
+        ],
+        [
+          16.404407,
+          48.1735973
+        ]
+      ]
+    ],
+    "area_plan_m2": 927.9,
+    "area_3d_model_m2": 992.8,
+    "area_3d_ndsm_m2": 1026.5,
+    "type": "hipped",
+    "type_basis": "model: hipped",
+    "slope_deg_model": 20.9,
+    "slope_deg_ndsm": 20.6,
+    "orientation_deg_model": null,
+    "orientation_deg_ndsm": null,
+    "orientation": null,
+    "orientation_basis": "opposing faces - see face_orientations",
+    "face_orientations": {
+      "SW": 0.451,
+      "NE": 0.423,
+      "NW": 0.067,
+      "SE": 0.059
+    },
+    "material": {
+      "tiled": 0.942,
+      "gravel_flat": 0.056
+    },
+    "material_dominant": "tiled",
+    "material_shadow_share": 0.0,
+    "height_above_ground_m": 19.0,
+    "n_model_units": 1,
+    "n_roof_faces": 4
+  },
+  "solar_panels": {
+    "area_m2": 0.0,
+    "share_of_roof": 0.0,
+    "share_in_large_arrays": 0.0
+  },
+  "other_structures": {
+    "count": 0,
+    "total_area_m2": 0,
+    "items": [],
+    "source_vintage": "2015 nDSM; anything built since is not visible"
+  },
+  "evidence": {
+    "model_outline_on_2015_building": 1.0,
+    "outline_shift_vs_2025_photo_m": 0.8,
+    "slope_sources_agree": true,
+    "unit_heights_agree_with_ndsm": true,
+    "solar_share_in_large_arrays": 0.0,
+    "roof_share_in_shadow": 0.0
+  },
+  "confidence": {
+    "outline": 0.87,
+    "area": 0.86,
+    "type": 0.95,
+    "slope": 0.95,
+    "orientation": null,
+    "material": 0.88,
+    "solar_panels": 0.85,
+    "other_structures": 0.6
+  },
+  "notes": "No caveats beyond the tile-wide ones."
+}
