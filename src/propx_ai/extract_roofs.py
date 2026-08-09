@@ -482,20 +482,22 @@ def main():
 
     write_overview(results, OVERVIEW)
 
-    features = []
-    for record in records:
-        # The polygons are the feature's `geometry`; repeating them in
-        # `properties` would double the file for nothing.
-        props = {k: v for k, v in record.items() if k not in POLYGON_FIELDS}
-        outline = next(r["outline"] for r in results if r["building_id"] == record["building_id"])
-        features.append({"type": "Feature", "properties": props, "geometry": mapping(outline)})
-    fc = {"type": "FeatureCollection",
-          "crs": {"type": "name", "properties": {"name": f"urn:ogc:def:crs:{CRS.replace(':', '::')}"}},
-          "features": features}
-    with open(OUT_DIR / "roofs_110074.geojson", "w") as f:
-        json.dump(fc, f, indent=2)
-    with open(OUT_DIR / "roofs_110074.json", "w") as f:
-        json.dump(records, f, indent=2)
+    # Combined outputs disabled -- roofs_110074.geojson and roofs_110074.json are
+    # no longer written. The per-building records in json/ carry the same data.
+    # features = []
+    # for record in records:
+    #     # The polygons are the feature's `geometry`; repeating them in
+    #     # `properties` would double the file for nothing.
+    #     props = {k: v for k, v in record.items() if k not in POLYGON_FIELDS}
+    #     outline = next(r["outline"] for r in results if r["building_id"] == record["building_id"])
+    #     features.append({"type": "Feature", "properties": props, "geometry": mapping(outline)})
+    # fc = {"type": "FeatureCollection",
+    #       "crs": {"type": "name", "properties": {"name": f"urn:ogc:def:crs:{CRS.replace(':', '::')}"}},
+    #       "features": features}
+    # with open(OUT_DIR / "roofs_110074.geojson", "w") as f:
+    #     json.dump(fc, f, indent=2)
+    # with open(OUT_DIR / "roofs_110074.json", "w") as f:
+    #     json.dump(records, f, indent=2)
 
     print(f"\n{len(results)} buildings -> {OUT_DIR}")
     print(f"per-building JSON -> {JSON_DIR}")

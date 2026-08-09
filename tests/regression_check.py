@@ -55,8 +55,6 @@ def expected_files():
     files += [OUT / "json" / f"{bid}.json" for bid in KEPT_IDS]
     files += [
         OUT / "age_check.json",
-        OUT / "roofs_110074.geojson",
-        OUT / "roofs_110074.json",
         OUT / "roofs_overlay_110074.png",
     ]
     return files
