@@ -53,7 +53,7 @@ propx-ai                           # same entry point
 
 ### The first run
 The first run unpacks `input/46_3_dom.zip` (200 MB) and takes a few seconds
-longer; subsequent runs skip it. A full run everything under `output/`. 
+longer; subsequent runs skip it. A full run generates all results under `output/`. 
 
 ---
 
@@ -71,7 +71,7 @@ All inputs are supplied by Stadt Wien and live in `input/`. Coordinates are
 | `46_3_dgm.tif` | Terrain model (DGM), bare earth | ~2015 | 1.0 m | With the DOM, forms the nDSM |
 | `../data/buildings_11_markings.geojson` | Hand-drawn markings for B01–B11 | — | — | Selects and groups model units into buildings |
 
-The **nDSM** (height above ground) is not supplied — it is computed as
+The **nDSM** (height above ground) is not supplied; it is computed as
 `DOM − DGM` in [`ndsm.py`](src/propx_ai/ndsm.py): the DGM is resampled onto the
 DOM's 0.5 m grid.
 
@@ -82,8 +82,6 @@ DOM's 0.5 m grid.
 
 Everything is written under `output/`, overwritten on each run.
 
-| Path | Contents |
-|---|---|
 ```
 output/110074/
 ├── age_check/Bxx.png     11 files (B01–B11)
@@ -95,13 +93,13 @@ output/110074/
 
 | Path | Contents |
 |---|---|
-| `age_check/Bxx.png` | **Age check**, 3 panels: 2025 photo / 2015 nDSM height / 2015 building footprint, each with the model outline in red. Written for all 11 |
-| `age_check.json` | The measurements behind those panels |
-| `attributes/Bxx.png` | **Attribute sheet**, 3 panels: orthophoto / material classification / rooftop structures, each with the roof polygon in yellow |
-| `json/Bxx.json` | One record per building — roof attributes, solar, structures, evidence, confidence, then the polygons last |
-| `roofs_overlay_110074.png` | All nine roofs on the 2025 orthophoto, labelled with id, type, area, slope and dominant material |
+| `age_check/Bxx.png` | **Age check**, 3 panels: 2025 photo / 2015 nDSM height / 2015 building footprint, each with the model outline in red. Written for all 11 buildings. |
+| `age_check.json` | The measurements behind those panels. |
+| `attributes/Bxx.png` | **Attribute sheet**, 3 panels: orthophoto / material classification / rooftop structures, each with the roof polygon in yellow. |
+| `json/Bxx.json` | One record per building: roof attributes, solar, structures, evidence, confidence, then the polygons. |
+| `roofs_overlay_110074.png` | All nine roofs on the 2025 orthophoto, labelled with id, type and area. |
 
-Material colours in the attribute sheet: blue = solar, light blue = gravel,
+Material colours in the attribute image: blue = solar, light blue = gravel,
 orange = tiles, green = vegetation, red = rooftop structures.
 
 ---
@@ -162,12 +160,13 @@ the baseline with `cp output/110074/json/B*.json output/110074/age_check.json te
 ### Layout
 
 ```
-input/                   source data (DOM shipped zipped)
 data/                    hand-drawn building markings
-src/propx_ai/            the package
-tests/                   regression check + baseline snapshot
+input/                   source data (DOM shipped zipped)
 output/110074/           generated, overwritten each run
     age_check/           stage 1 panels
     attributes/          stage 2 attribute sheets
     json/                per-building records
+src/propx_ai/            the package
+tests/                   regression check + baseline snapshot
+
 ```
