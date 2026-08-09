@@ -14,7 +14,4 @@ checkpoints/
 *:Zone.Identifier
 *:com.dropbox.attrs
 
-input/46_3/
-input/35_4/
-input/110074/
-output/buildings/
+input/46_3_dom.tif
