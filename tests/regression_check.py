@@ -30,11 +30,8 @@ KEPT_IDS = [f"B{i:02d}" for i in range(3, 12)]     # B03..B11, B01/B02 excluded
 # is a real behaviour change rather than floating-point drift.
 EXACT = [
     ("confidence", "outline"), ("confidence", "area"), ("confidence", "type"),
-    ("confidence", "slope"), ("confidence", "orientation"),
-    ("confidence", "material"), ("confidence", "solar_panels"),
-    ("confidence", "other_structures"),
-    ("roof", "type"), ("roof", "type_basis"), ("roof", "material"),
-    ("roof", "material_dominant"), ("roof", "orientation"),
+    ("confidence", "material"),
+    ("roof", "type"), ("roof", "material"), ("roof", "material_dominant"),
     ("roof", "n_model_units"), ("roof", "n_roof_faces"),
     ("other_structures", "count"),
     ("solar_panels", "area_m2"), ("solar_panels", "share_of_roof"),

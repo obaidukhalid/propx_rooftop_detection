@@ -11,7 +11,6 @@ helper/
 checkpoints/
 input/46_3_dom.tif
 report.md
-output/110074/age_check.json
 output/110074/roofs_110074.json
 output/110074/roofs_110074.geojson
 

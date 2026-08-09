@@ -35,6 +35,29 @@ ATTR_DIR = OUT_DIR / "attributes"        # per-building attribute sheets
 OVERVIEW = OUT_DIR / "roofs_overlay_110074.png"
 CRS = "EPSG:31256"
 
+# --- shape of the published record ------------------------------------------
+# The pipeline computes more than it publishes. These two lists are the whole
+# difference between what `process()` returns and what lands in the JSON, so the
+# published shape is stated here rather than buried in `as_record()`.
+#
+# Dropped from `roof`: the orientation family (every one of these is null on all
+# nine buildings, because no roof here has a single aspect -- a hipped roof's
+# faces cancel), the derived-type explanation, and the shadow share, which is
+# already published verbatim as evidence.roof_share_in_shadow.
+ROOF_FIELDS_DROPPED = (
+    "type_basis",
+    "orientation", "orientation_basis",
+    "orientation_deg_model", "orientation_deg_ndsm", "face_orientations",
+    "material_shadow_share",
+)
+# Published confidences. `slope`, `orientation`, `solar_panels` and
+# `other_structures` are still computed and still printed by the run -- they are
+# simply not part of the record.
+CONFIDENCE_PUBLISHED = ("outline", "area", "type", "material")
+
+# Written last so the readable attributes are not buried under coordinate lists.
+POLYGON_FIELDS = ("polygon_epsg31256", "polygon_wgs84_lonlat")
+
 INTERIOR_BUFFER_M = 1.0    # keep the eaves out of every measurement
 MAX_SLOPE_DEG = 80.0
 BUILDING_H_M = 2.5
@@ -399,26 +422,15 @@ def write_overview(results, path):
     cv2.imwrite(str(path), img)
 
 
-def build_notes(result):
-    notes = []
-    roof, ev = result["roof"], result["evidence"]
-    if not ev["slope_sources_agree"]:
-        notes.append("Model and nDSM disagree on slope; treat slope and type as provisional.")
-    if roof["type"] == "complex":
-        notes.append(f"Type derived, not taken from the model ({roof['type_basis']}).")
-    if "green" in roof["material"]:
-        notes.append("The green share may be green-painted or patinated metal: RGB alone "
-                     "cannot separate that from planting. Needs a near-infrared band.")
-    if result["solar_panels"]["share_of_roof"] > 0.02:
-        notes.append("Solar area is a lower bound; dark grey panels on a bright roof are "
-                     "under-detected in RGB.")
-    if result["other_structures"]["count"]:
-        notes.append("Rooftop structures come from 2015 height data while the photo is 2025.")
-    return " ".join(notes) or "No caveats beyond the tile-wide ones."
-
-
 def as_record(result):
-    """The per-building record: everything known about one building."""
+    """
+    The published per-building record.
+
+    Trimmed against `process()` per ROOF_FIELDS_DROPPED / CONFIDENCE_PUBLISHED,
+    with the polygons written last. The confidence dict is rebuilt rather than
+    filtered in place: `result["confidence"]` is the same object the run prints
+    afterwards, so mutating it here would empty the console table.
+    """
     rings_xy, rings_lonlat = [], []
     for poly in polygons_of(result["outline"]):
         xy = [[round(x, 3), round(y, 3)] for x, y in poly.exterior.coords]
@@ -428,14 +440,14 @@ def as_record(result):
         "building_id": result["building_id"],
         "source_used": result["sources_used"],
         "crs": CRS,
-        "roof": {"polygon_epsg31256": rings_xy,
-                 "polygon_wgs84_lonlat": rings_lonlat,
-                 **result["roof"]},
+        "roof": {k: v for k, v in result["roof"].items()
+                 if k not in ROOF_FIELDS_DROPPED},
         "solar_panels": result["solar_panels"],
         "other_structures": result["other_structures"],
         "evidence": result["evidence"],
-        "confidence": result["confidence"],
-        "notes": build_notes(result),
+        "confidence": {k: result["confidence"][k] for k in CONFIDENCE_PUBLISHED},
+        "polygon_epsg31256": rings_xy,
+        "polygon_wgs84_lonlat": rings_lonlat,
     }
 
 
@@ -472,8 +484,9 @@ def main():
 
     features = []
     for record in records:
-        props = {k: v for k, v in record.items() if k != "roof"}
-        props["roof"] = {k: v for k, v in record["roof"].items() if not k.startswith("polygon")}
+        # The polygons are the feature's `geometry`; repeating them in
+        # `properties` would double the file for nothing.
+        props = {k: v for k, v in record.items() if k not in POLYGON_FIELDS}
         outline = next(r["outline"] for r in results if r["building_id"] == record["building_id"])
         features.append({"type": "Feature", "properties": props, "geometry": mapping(outline)})
     fc = {"type": "FeatureCollection",
