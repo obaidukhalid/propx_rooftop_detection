@@ -1,0 +1,195 @@
+{
+  "building_id": "B09",
+  "source_used": {
+    "outline_area_type_slope_orientation": "CityGML LOD2 (110074.gml, ~2015)",
+    "geometry_check_and_structures": "nDSM = 46_3_dom.tif - 46_3_dgm.tif (~2015)",
+    "material_and_solar_panels": "46_3_op_2025.jpg orthophoto (2025, 0.15 m)"
+  },
+  "crs": "EPSG:31256",
+  "roof": {
+    "polygon_epsg31256": [
+      [
+        [
+          5325.0,
+          337203.475
+        ],
+        [
+          5323.733,
+          337202.585
+        ],
+        [
+          5321.713,
+          337201.033
+        ],
+        [
+          5316.15,
+          337197.095
+        ],
+        [
+          5316.1,
+          337197.16
+        ],
+        [
+          5312.775,
+          337194.805
+        ],
+        [
+          5312.713,
+          337194.761
+        ],
+        [
+          5286.29,
+          337231.68
+        ],
+        [
+          5286.308,
+          337231.693
+        ],
+        [
+          5298.907,
+          337240.413
+        ],
+        [
+          5299.09,
+          337240.54
+        ],
+        [
+          5303.366,
+          337234.452
+        ],
+        [
+          5325.081,
+          337203.532
+        ],
+        [
+          5325.035,
+          337203.5
+        ],
+        [
+          5325.0,
+          337203.475
+        ]
+      ]
+    ],
+    "polygon_wgs84_lonlat": [
+      [
+        [
+          16.4037331,
+          48.1732395
+        ],
+        [
+          16.4037161,
+          48.1732315
+        ],
+        [
+          16.4036889,
+          48.1732176
+        ],
+        [
+          16.4036141,
+          48.1731822
+        ],
+        [
+          16.4036134,
+          48.1731828
+        ],
+        [
+          16.4035687,
+          48.1731616
+        ],
+        [
+          16.4035678,
+          48.1731612
+        ],
+        [
+          16.403213,
+          48.1734935
+        ],
+        [
+          16.4032132,
+          48.1734936
+        ],
+        [
+          16.4033827,
+          48.1735719
+        ],
+        [
+          16.4033852,
+          48.173573
+        ],
+        [
+          16.4034426,
+          48.1735182
+        ],
+        [
+          16.4037342,
+          48.17324
+        ],
+        [
+          16.4037336,
+          48.1732397
+        ],
+        [
+          16.4037331,
+          48.1732395
+        ]
+      ]
+    ],
+    "area_plan_m2": 696.9,
+    "area_3d_model_m2": 746.0,
+    "area_3d_ndsm_m2": 760.0,
+    "type": "hipped",
+    "type_basis": "model: hipped",
+    "slope_deg_model": 21.5,
+    "slope_deg_ndsm": 20.6,
+    "orientation_deg_model": null,
+    "orientation_deg_ndsm": null,
+    "orientation": null,
+    "orientation_basis": "opposing faces - see face_orientations",
+    "face_orientations": {
+      "SW": 0.432,
+      "NE": 0.414,
+      "NW": 0.079,
+      "SE": 0.075
+    },
+    "material": {
+      "tiled": 0.932,
+      "gravel_flat": 0.067
+    },
+    "material_dominant": "tiled",
+    "material_shadow_share": 0.0,
+    "height_above_ground_m": 19.0,
+    "n_model_units": 1,
+    "n_roof_faces": 4
+  },
+  "solar_panels": {
+    "area_m2": 0.0,
+    "share_of_roof": 0.0,
+    "share_in_large_arrays": 0.0
+  },
+  "other_structures": {
+    "count": 0,
+    "total_area_m2": 0,
+    "items": [],
+    "source_vintage": "2015 nDSM; anything built since is not visible"
+  },
+  "evidence": {
+    "model_outline_on_2015_building": 1.0,
+    "outline_shift_vs_2025_photo_m": 0.8,
+    "slope_sources_agree": true,
+    "unit_heights_agree_with_ndsm": true,
+    "solar_share_in_large_arrays": 0.0,
+    "roof_share_in_shadow": 0.0
+  },
+  "confidence": {
+    "outline": 0.87,
+    "area": 0.86,
+    "type": 0.95,
+    "slope": 0.94,
+    "orientation": null,
+    "material": 0.88,
+    "solar_panels": 0.85,
+    "other_structures": 0.6
+  },
+  "notes": "No caveats beyond the tile-wide ones."
+}

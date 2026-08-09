@@ -458,7 +458,7 @@ def main():
         results.append(r)
         record = as_record(r)
         records.append(record)
-        write_sheet(r, ATTR_DIR / f"{bid}_attributes.png")
+        write_sheet(r, ATTR_DIR / f"{bid}.png")
         with open(JSON_DIR / f"{bid}.json", "w") as f:
             json.dump(record, f, indent=2)
         c = r["confidence"]

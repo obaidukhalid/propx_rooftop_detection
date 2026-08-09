@@ -1,0 +1,308 @@
+{
+  "building_id": "B11",
+  "source_used": {
+    "outline_area_type_slope_orientation": "CityGML LOD2 (110074.gml, ~2015)",
+    "geometry_check_and_structures": "nDSM = 46_3_dom.tif - 46_3_dgm.tif (~2015)",
+    "material_and_solar_panels": "46_3_op_2025.jpg orthophoto (2025, 0.15 m)"
+  },
+  "crs": "EPSG:31256",
+  "roof": {
+    "polygon_epsg31256": [
+      [
+        [
+          5493.6,
+          337267.34
+        ],
+        [
+          5493.58,
+          337267.08
+        ],
+        [
+          5486.79,
+          337267.61
+        ],
+        [
+          5487.44,
+          337276.24
+        ],
+        [
+          5487.96,
+          337276.197
+        ],
+        [
+          5494.27,
+          337275.67
+        ],
+        [
+          5493.6,
+          337267.34
+        ]
+      ],
+      [
+        [
+          5500.0,
+          337251.51
+        ],
+        [
+          5499.671,
+          337251.54
+        ],
+        [
+          5500.0,
+          337255.33
+        ],
+        [
+          5500.72,
+          337263.66
+        ],
+        [
+          5500.0,
+          337263.72
+        ],
+        [
+          5495.32,
+          337264.13
+        ],
+        [
+          5495.56,
+          337267.17
+        ],
+        [
+          5496.979,
+          337285.18
+        ],
+        [
+          5497.27,
+          337288.89
+        ],
+        [
+          5500.0,
+          337288.68
+        ],
+        [
+          5505.88,
+          337288.23
+        ],
+        [
+          5505.84,
+          337287.53
+        ],
+        [
+          5509.88,
+          337287.27
+        ],
+        [
+          5510.39,
+          337293.69
+        ],
+        [
+          5510.41,
+          337293.94
+        ],
+        [
+          5513.393,
+          337293.718
+        ],
+        [
+          5519.03,
+          337293.3
+        ],
+        [
+          5516.14,
+          337256.32
+        ],
+        [
+          5508.68,
+          337256.9
+        ],
+        [
+          5508.17,
+          337250.81
+        ],
+        [
+          5500.0,
+          337251.51
+        ]
+      ]
+    ],
+    "polygon_wgs84_lonlat": [
+      [
+        [
+          16.4060008,
+          48.1738125
+        ],
+        [
+          16.4060005,
+          48.1738102
+        ],
+        [
+          16.4059092,
+          48.173815
+        ],
+        [
+          16.4059181,
+          48.1738926
+        ],
+        [
+          16.4059251,
+          48.1738922
+        ],
+        [
+          16.4060099,
+          48.1738874
+        ],
+        [
+          16.4060008,
+          48.1738125
+        ]
+      ],
+      [
+        [
+          16.4060866,
+          48.1736701
+        ],
+        [
+          16.4060822,
+          48.1736703
+        ],
+        [
+          16.4060867,
+          48.1737044
+        ],
+        [
+          16.4060965,
+          48.1737793
+        ],
+        [
+          16.4060868,
+          48.1737799
+        ],
+        [
+          16.4060239,
+          48.1737836
+        ],
+        [
+          16.4060271,
+          48.1738109
+        ],
+        [
+          16.4060464,
+          48.1739729
+        ],
+        [
+          16.4060504,
+          48.1740063
+        ],
+        [
+          16.4060871,
+          48.1740044
+        ],
+        [
+          16.4061661,
+          48.1740003
+        ],
+        [
+          16.4061656,
+          48.173994
+        ],
+        [
+          16.4062199,
+          48.1739916
+        ],
+        [
+          16.4062269,
+          48.1740493
+        ],
+        [
+          16.4062271,
+          48.1740516
+        ],
+        [
+          16.4062672,
+          48.1740496
+        ],
+        [
+          16.406343,
+          48.1740457
+        ],
+        [
+          16.4063037,
+          48.1737132
+        ],
+        [
+          16.4062034,
+          48.1737185
+        ],
+        [
+          16.4061965,
+          48.1736637
+        ],
+        [
+          16.4060866,
+          48.1736701
+        ]
+      ]
+    ],
+    "area_plan_m2": 789.8,
+    "area_3d_model_m2": 789.8,
+    "area_3d_ndsm_m2": 881.7,
+    "type": "flat",
+    "type_basis": "model: flat",
+    "slope_deg_model": 0.0,
+    "slope_deg_ndsm": 11.1,
+    "orientation_deg_model": null,
+    "orientation_deg_ndsm": 275.0,
+    "orientation": null,
+    "orientation_basis": "flat roof - no orientation",
+    "face_orientations": {},
+    "material": {
+      "solar": 0.64,
+      "gravel_flat": 0.258,
+      "metal": 0.1
+    },
+    "material_dominant": "solar",
+    "material_shadow_share": 0.001,
+    "height_above_ground_m": 47.0,
+    "n_model_units": 3,
+    "n_roof_faces": 3
+  },
+  "solar_panels": {
+    "area_m2": 395.8,
+    "share_of_roof": 0.501,
+    "share_in_large_arrays": 1.0
+  },
+  "other_structures": {
+    "count": 2,
+    "total_area_m2": 25.2,
+    "items": [
+      {
+        "area_sqm": 20.0,
+        "height_above_roof_m": 6.5
+      },
+      {
+        "area_sqm": 5.2,
+        "height_above_roof_m": 4.2
+      }
+    ],
+    "source_vintage": "2015 nDSM; anything built since is not visible"
+  },
+  "evidence": {
+    "model_outline_on_2015_building": 1.0,
+    "outline_shift_vs_2025_photo_m": 0.6,
+    "slope_sources_agree": false,
+    "unit_heights_agree_with_ndsm": true,
+    "solar_share_in_large_arrays": 1.0,
+    "roof_share_in_shadow": 0.001
+  },
+  "confidence": {
+    "outline": 0.89,
+    "area": 0.85,
+    "type": 0.56,
+    "slope": 0.26,
+    "orientation": null,
+    "material": 0.65,
+    "solar_panels": 0.9,
+    "other_structures": 0.6
+  },
+  "notes": "Model and nDSM disagree on slope; treat slope and type as provisional. Solar area is a lower bound; dark grey panels on a bright roof are under-detected in RGB. Rooftop structures come from 2015 height data while the photo is 2025."
+}
