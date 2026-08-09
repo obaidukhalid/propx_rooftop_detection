@@ -6,12 +6,11 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
 .venv
-
+helper/
+tests/
 checkpoints/
-# OS / sync metadata sidecars
+input/46_3_dom.tif
+report.md
 *:Zone.Identifier
 *:com.dropbox.attrs
-
-input/46_3_dom.tif

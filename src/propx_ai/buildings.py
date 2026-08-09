@@ -15,13 +15,14 @@ from pathlib import Path
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 MARKINGS = ROOT / "data" / "buildings_11_markings.geojson"
-CITY_MODEL = ROOT / "input" / "110074" / "110074.gml"
-ORTHO = ROOT / "input" / "46_3" / "46_3_op_2025.jpg"
-DOM = ROOT / "input" / "46_3" / "46_3_dom.tif"
-DGM = ROOT / "input" / "46_3" / "46_3_dgm.tif"
+CITY_MODEL = ROOT / "input" / "110074.gml"
+ORTHO = ROOT / "input" / "46_3_op_2025.jpg"
+DOM = ROOT / "input" / "46_3_dom.tif"
+DGM = ROOT / "input" / "46_3_dgm.tif"
+DOM_ZIP = ROOT / "input" / "46_3_dom.zip"
 
 MIN_UNIT_AREA = 25.0     # model units below this are slivers, not roofs
 UNIT_OVERLAP = 0.30      # unit is inside a marking
@@ -31,7 +32,7 @@ MARK_OVERLAP = 0.50      # marking (a drawn line) lies on a unit
 # orthophoto. The site was redeveloped: the 2015 model and the 2015 nDSM agree
 # with each other on narrow strip blocks, while the 2025 photo shows one large
 # perimeter block with a planted courtyard. Nothing in the 2015 data describes
-# the current roofs, so these are excluded (see output/currency/).
+# the current roofs, so these are excluded (see output/110074/age_check/).
 EXCLUDED = {
     "B01": "redeveloped after 2015 - 2015 data describes the demolished blocks",
     "B02": "redeveloped after 2015 - 2015 data describes the demolished blocks",

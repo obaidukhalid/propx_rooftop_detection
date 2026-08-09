@@ -6,8 +6,8 @@ Sources, and what each is trusted for:
   nDSM = DOM - DGM (~2015)  independent check on all of the above; structures
   orthophoto (2025)         surface material, solar panels
 
-Writes output/110074/ (per-building sheets, per-building JSON, GeoJSON) and
-output/roofs_overlay_110074.png.
+Writes output/110074/: attribute sheets into attributes/, per-building records
+into json/, plus the combined JSON/GeoJSON and roofs_overlay_110074.png.
 """
 
 import json
@@ -21,17 +21,18 @@ from rasterio.windows import from_bounds
 from shapely.geometry import mapping
 from shapely.ops import unary_union
 
-import confidence as conf
-from buildings import (CITY_MODEL, DGM, DOM, EXCLUDED, ORTHO, ROOT,
-                       load_markings, match_units_to_markings, model_outline,
-                       significant_units)
-from citygml import load_building_units
-from ndsm import read_ndsm
-from roof_attributes import MATERIALS, classify_materials, find_superstructures
+from . import confidence as conf
+from .buildings import (CITY_MODEL, DGM, DOM, EXCLUDED, ORTHO, ROOT,
+                        load_markings, match_units_to_markings, model_outline,
+                        significant_units)
+from .citygml import load_building_units
+from .ndsm import read_ndsm
+from .roof_attributes import MATERIALS, classify_materials, find_superstructures
 
 OUT_DIR = ROOT / "output" / "110074"
-JSON_DIR = OUT_DIR / "json"
-OVERVIEW = ROOT / "output" / "roofs_overlay_110074.png"
+JSON_DIR = OUT_DIR / "json"              # one record per building
+ATTR_DIR = OUT_DIR / "attributes"        # per-building attribute sheets
+OVERVIEW = OUT_DIR / "roofs_overlay_110074.png"
 CRS = "EPSG:31256"
 
 INTERIOR_BUFFER_M = 1.0    # keep the eaves out of every measurement
@@ -439,8 +440,8 @@ def as_record(result):
 
 
 def main():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
     JSON_DIR.mkdir(parents=True, exist_ok=True)
+    ATTR_DIR.mkdir(parents=True, exist_ok=True)
     markings = load_markings()
     assigned = match_units_to_markings(load_building_units(CITY_MODEL), markings)
 
@@ -457,7 +458,7 @@ def main():
         results.append(r)
         record = as_record(r)
         records.append(record)
-        write_sheet(r, OUT_DIR / f"{bid}_attributes.png")
+        write_sheet(r, ATTR_DIR / f"{bid}_attributes.png")
         with open(JSON_DIR / f"{bid}.json", "w") as f:
             json.dump(record, f, indent=2)
         c = r["confidence"]
@@ -485,6 +486,7 @@ def main():
 
     print(f"\n{len(results)} buildings -> {OUT_DIR}")
     print(f"per-building JSON -> {JSON_DIR}")
+    print(f"attribute sheets -> {ATTR_DIR}")
     print(f"overview -> {OVERVIEW}")
 
 

@@ -1,7 +1,7 @@
 [project]
 name = "propx-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "Roof attribute extraction from Stadt Wien LOD2, orthophoto and height models"
 readme = "README.md"
 authors = [
     { name = "obaidukhalid", email = "obaid.u.khalid@gmail.com" }
@@ -12,25 +12,12 @@ dependencies = [
     "opencv-python>=5.0.0.93",
     "pyproj>=3.7.2",
     "rasterio>=1.5.0",
-    "sam-2",
     "shapely>=2.1.2",
-    "torch>=2.13.0",
-    "torchvision>=0.28.0",
 ]
 
 [project.scripts]
-propx-ai = "propx_ai:main"
+propx-ai = "propx_ai.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.2,<0.13.0"]
 build-backend = "uv_build"
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }
-torchvision = { index = "pytorch-cpu" }
-sam-2 = { git = "https://github.com/facebookresearch/sam2.git" }
